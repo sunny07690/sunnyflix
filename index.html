@@ -106,5 +106,76 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     ? error.message
     : "Welcome to SUNNYFLIX! You are logged in.";
 });
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></script>
+const SUPABASE_URL = "https://kpngwwaawoajnibtvcuj.supabase.co";
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://kpngwwaawoajnibtvcuj.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_ANON_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// CREATE ACCOUNT
+document.getElementById("signupBtn").addEventListener("click", async () => {
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const role = document.getElementById("userRole").value;
+  const message = document.getElementById("authMessage");
+
+  if (!fullName || !email || !password) {
+    message.textContent = "Please fill in all fields.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password must have at least 6 characters.";
+    return;
+  }
+
+  message.textContent = "Creating account...";
+
+  const { error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        full_name: fullName,
+        role: role
+      }
+    }
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Account created! Check your email for confirmation.";
+});
+
+// LOG IN
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("authMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  message.textContent = "Logging in...";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Welcome to SUNNYFLIX! Login successful.";
+});
 </script>
-</body></html>
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtwbmd3d2Fhd29ham5pYnR2Y3VqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDEzMzEsImV4cCI6MjExMzUxNzMzMX0.4SRgR-RVWwbjlgvXBCZwcHF-KyoZNG6nFN2-fpv4JLk</body></html>
