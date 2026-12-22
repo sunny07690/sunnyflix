@@ -1,184 +1,524 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SUNNYFLIX — Independent Films. Unlimited Stories.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUNNYFLIX | Independent Cinema</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#08090c;--panel:#12151c;--gold:#d9ad58;--muted:#a4a8b1;--white:#f7f7f5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.nav{height:72px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;background:#08090cf2;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff12}.brand{font-size:25px;font-weight:900;letter-spacing:1.5px;color:var(--gold)}.brand span{color:#fff}.links{display:flex;gap:28px;color:#d7d8dc;font-size:14px}.links a:hover{color:var(--gold)}.btn{display:inline-block;background:var(--gold);color:#111;padding:11px 18px;border-radius:5px;font-weight:700;border:0;cursor:pointer}.btn.outline{background:transparent;color:var(--white);border:1px solid #777}.hero{min-height:530px;padding:90px 8vw 70px;display:flex;align-items:center;background:linear-gradient(90deg,#08090c 0%,#08090cdd 42%,#08090c44 100%),linear-gradient(0deg,#08090c 0%,transparent 50%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2000&q=85') center/cover}.hero-content{max-width:610px}.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.03;margin:15px 0}.hero p{color:#c8cbd2;max-width:510px;font-size:17px}.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.section{padding:38px 6vw}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.section h2{font-size:23px;margin:0}.section-head a{color:var(--gold);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.film{background:var(--panel);border-radius:8px;overflow:hidden;border:1px solid #ffffff0d;transition:.2s}.film:hover{transform:translateY(-4px);border-color:#d9ad5866}.poster{height:205px;background:linear-gradient(135deg,#333,#111);display:flex;align-items:end;padding:14px;background-size:cover;background-position:center}.poster b{font-size:11px;letter-spacing:1px;background:#000a;padding:5px 8px;border-radius:3px}.film-info{padding:13px}.film-info strong{display:block}.film-info small{color:var(--muted)}.competition{margin:20px 6vw 55px;padding:35px;border-radius:10px;background:linear-gradient(110deg,#1b1a18,#11151c);border:1px solid #d9ad5844;display:flex;align-items:center;justify-content:space-between;gap:25px}.competition h2{font-size:27px;margin:5px 0}.competition p{color:var(--muted);max-width:570px;margin:0}.footer{border-top:1px solid #ffffff18;padding:25px 6vw;color:#8f939d;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}.note{color:#858a94;font-size:12px;margin-top:14px}@media(max-width:760px){.links{display:none}.hero{min-height:480px;padding:70px 7vw}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.poster{height:160px}.competition{margin:15px 5vw 40px;padding:25px;display:block}.competition .btn{margin-top:18px}.section{padding:30px 5vw}}
-</style></head>
+:root{--bg:#090a0e;--panel:#151720;--red:#e50914;--muted:#a5a7b0;--line:#292c37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090a0eee;border-bottom:1px solid var(--line);padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:var(--red);letter-spacing:1px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--red)}
+button,.btn{background:var(--red);border:0;color:white;padding:12px 17px;border-radius:6px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#292d39}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1200px;margin:auto;padding:25px 5%}
+.hero{min-height:390px;border-radius:15px;padding:55px 35px;display:flex;align-items:center;background:linear-gradient(90deg,#090a0e 5%,#090a0ebb 55%,#090a0e33),url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero-content{max-width:600px}
+.hero h1{font-size:clamp(38px,7vw,65px);margin:0 0 15px}
+.hero p{color:#ddd;line-height:1.7}
+.section{margin-top:45px}
+.section h2{font-size:25px}
+.muted{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.poster{width:100%;height:150px;object-fit:cover;border-radius:8px;background:#252936}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #383c49;border-radius:6px;background:#0e1017;color:white}
+textarea{min-height:100px;resize:vertical}
+label{font-size:14px;color:#ddd}
+.form{max-width:650px}
+.notice{padding:12px;border-radius:7px;background:#242735;color:#ddd;margin:12px 0;line-height:1.5}
+.status{color:#f4c96b;font-size:13px}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:30px 5%;margin-top:55px;color:var(--muted);text-align:center}
+footer a{color:#ddd;margin:0 8px}
+.price{font-size:22px;font-weight:bold}
+.pill{font-size:12px;background:#303440;padding:5px 9px;border-radius:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+</style>
+</head>
 <body>
-<header class="nav"><a class="brand" href="#home">SUNNY<span>FLIX</span></a><nav class="links"><a href="#home">Home</a><a href="#films">Short Films</a><a href="#competition">Film Competition</a><a href="#submit">Submit Film</a></nav><a class="btn" href="#submit">Join SUNNYFLIX</a></header>
-<main id="home"><section class="hero"><div class="hero-content"><div class="eyebrow">A HOME FOR INDEPENDENT CINEMA</div><h1>Every story<br>deserves a screen.</h1><p>Discover bold short films, support independent filmmakers, and share your own story with an audience that loves cinema.</p><div class="actions"><a class="btn" href="#films">Explore Films</a><a class="btn outline" href="#submit">Submit Your Film</a></div></div></section>
-<section class="section" id="films"><div class="section-head"><h2>Featured Short Films</h2><a href="#submit">Have a film? Submit it →</a></div><div class="grid">
-<article class="film"><div class="poster" style="background-image:linear-gradient(0deg,#0009,transparent),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80')"><b>DRAMA</b></div><div class="film-info"><strong>The Last Letter</strong><small>Short film · 18 min</small></div></article>
-<article class="film"><div class="poster" style="background-image:linear-gradient(0deg,#0009,transparent),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80')"><b>THRILLER</b></div><div class="film-info"><strong>Beyond the Silence</strong><small>Short film · 12 min</small></div></article>
-<article class="film"><div class="poster" style="background-image:linear-gradient(0deg,#0009,transparent),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80')"><b>INSPIRATIONAL</b></div><div class="film-info"><strong>One More Sunrise</strong><small>Short film · 15 min</small></div></article>
-<article class="film"><div class="poster" style="background-image:linear-gradient(0deg,#0009,transparent),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80')"><b>MYSTERY</b></div><div class="film-info"><strong>The Unknown Road</strong><small>Short film · 21 min</small></div></article>
-</div><p class="note">Demo titles and artwork are placeholders. Real films will appear after filmmaker submissions are enabled.</p></section>
-<section class="competition" id="competition"><div><div class="eyebrow">YOUR NEXT BIG SCREEN</div><h2> SUNNYFLIX Short Film Challenge</h2><p>Bring your vision to the audience. Submit your short film, enter the competition, and let your storytelling be seen.</p></div><a class="btn" href="#submit">Competition details</a></section>
-<section class="section" id="submit"><div class="section-head"><h2>Are you a filmmaker?</h2></div><p style="color:#b6bac3;max-width:650px">SUNNYFLIX is being built as a platform for independent creators. Film submissions, filmmaker accounts, entry-fee payments and paid viewing will be added in the next development stage.</p><a class="btn" href="mailto:hello@sunnyflix.example?subject=SUNNYFLIX%20Filmmaker%20Interest">Register your interest</a><p class="note">This is an early homepage preview. No accounts, uploads, payments or streaming are active yet.</p></section></main>
-</section></main>
+
+<header>
+  <div class="logo">SUNNYFLIX</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#filmmakers">Filmmakers</a>
+    <a href="#account">Account</a>
+    <a href="#submit">Submit Film</a>
+  </nav>
+  <button class="secondary" id="logoutBtn" onclick="logout()" hidden>Log out</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="pill">A HOME FOR INDEPENDENT CINEMA</span>
+    <h1>Stories deserve a big screen.</h1>
+    <p>Discover independent films, support emerging filmmakers and share your stories with the world.</p>
+    <a class="btn" href="#movies">Explore Films</a>
+    <a class="btn secondary" href="#submit">Submit Your Film</a>
+  </div>
+</section>
+
+<section class="section" id="movies">
+  <div class="row">
+    <h2>Explore Movies</h2>
+    <button class="secondary" onclick="loadMovies()">Refresh Films</button>
+  </div>
+  <p class="muted">Discover films submitted by independent creators.</p>
+  <input id="searchMovies" placeholder="Search movie titles..." oninput="renderMovies()">
+  <div class="grid" id="movieGrid">
+    <p class="muted">Loading films...</p>
+  </div>
+</section>
+
+<section class="section" id="filmmakers">
+  <h2>For Filmmakers</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Submit your movie</h3>
+      <p class="muted">Send your film to SUNNYFLIX for review.</p>
+      <a class="btn" href="#submit">Submit Film</a>
+    </div>
+    <div class="card">
+      <h3>Set your selling price</h3>
+      <p class="muted">Filmmakers can propose their own film price for the marketplace.</p>
+    </div>
+    <div class="card">
+      <h3>Reach viewers</h3>
+      <p class="muted">Showcase your work to people who love independent cinema.</p>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="account">
-  <div class="section-head">
-    <h2>Join SUNNYFLIX</h2>
+  <h2>Your SUNNYFLIX Account</h2>
+  <div class="grid">
+    <div class="panel form">
+      <h3>Create an Account</h3>
+      <label>Full name</label>
+      <input id="fullName" placeholder="Your full name">
+      <label>Email address</label>
+      <input id="signupEmail" type="email" placeholder="Email address">
+      <label>Password</label>
+      <input id="signupPassword" type="password" placeholder="Create password">
+      <label>Account type</label>
+      <select id="userRole">
+        <option value="viewer">Viewer</option>
+        <option value="filmmaker">Filmmaker</option>
+      </select>
+      <button onclick="signup()">Create Account</button>
+    </div>
+
+    <div class="panel form">
+      <h3>Log In</h3>
+      <label>Email address</label>
+      <input id="loginEmail" type="email" placeholder="Email address">
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button onclick="login()">Log In</button>
+      <p class="muted">Already registered? Log in here.</p>
+    </div>
   </div>
-  <p>Create an account to watch films or submit your own movies.</p>
-  <input id="fullName" type="text" placeholder="Full name">
-  <input id="email" type="email" placeholder="Email address">
-  <input id="password" type="password" placeholder="Create password">
-  <select id="userRole">
-    <option value="viewer">Viewer</option>
-    <option value="filmmaker">Filmmaker</option>
-  </select>
-  <button class="btn" id="signupBtn">Create Account</button>
-  <button class="btn" id="loginBtn">Log In</button>
-  <p id="authMessage" class="note"></p>
+  <div id="authMessage" class="notice">Sign in or create an account to get started.</div>
+  <div id="accountInfo" class="panel hidden">
+    <h3>Welcome to SUNNYFLIX</h3>
+    <p id="profileDetails" class="muted"></p>
+  </div>
 </section>
-<footer class="footer"><footer class="footer"><strong class="brand" style="font-size:16px">SUNNY<span>FLIX</span></strong><span>Independent Films. Unlimited Stories.</span><span>© 2026 SUNNYFLIX · A platform in development</span></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<section class="section" id="submit">
+  <h2>Submit Your Film</h2>
+  <p class="muted">Filmmakers must log in before submitting a film. Submissions are subject to review.</p>
+  <div class="panel form">
+    <h3>Film Details</h3>
+    <label>Movie title</label>
+    <input id="movieTitle" placeholder="Enter movie title">
+    <label>Movie description</label>
+    <textarea id="movieDescription" placeholder="Tell viewers about your film"></textarea>
+    <label>Movie language</label>
+    <input id="movieLanguage" placeholder="Example: Kannada, Hindi, English">
+    <label>Genre</label>
+    <select id="movieGenre">
+      <option>Drama</option><option>Thriller</option><option>Comedy</option>
+      <option>Horror</option><option>Action</option><option>Romance</option>
+      <option>Documentary</option><option>Other</option>
+    </select>
+    <label>Your proposed selling price (₹)</label>
+    <input id="moviePrice" type="number" min="0" placeholder="Example: 50">
+    <label>Viewing access</label>
+    <select id="accessType">
+      <option value="permanent">Permanent access</option>
+      <option value="48_hours">48-hour access</option>
+    </select>
+    <label>Movie video file</label>
+    <input id="movieFile" type="file" accept="video/*">
+    <div class="notice">
+      <strong>Submission fee:</strong> ₹200 (initial planned fee). This is a display only; payment collection is not connected yet. The actual fee will be controlled by the platform owner.
+    </div>
+    <button id="submitMovieBtn" onclick="submitMovie()">Submit Film for Review</button>
+    <p id="submitMessage" class="muted"></p>
+  </div>
+</section>
+
+<section class="section" id="dashboard">
+  <h2>My Filmmaker Dashboard</h2>
+  <div class="panel">
+    <p class="muted">Log in with your filmmaker account to see your submitted films and their review status.</p>
+    <button class="secondary" onclick="loadMyMovies()">Refresh My Submissions</button>
+    <div id="myMovies" class="muted"></div>
+  </div>
+</section>
+
+<section class="section" id="admin">
+  <h2>Admin Dashboard</h2>
+  <div class="panel">
+    <p class="muted">Admin tools will be connected after secure owner verification is set up on the backend.</p>
+    <ul class="muted">
+      <li>Review and approve or reject film submissions.</li>
+      <li>Manage viewer and filmmaker accounts.</li>
+      <li>Change the submission fee.</li>
+      <li>Feature selected films on the homepage.</li>
+      <li>View payment records and filmmaker payouts.</li>
+    </ul>
+    <div class="notice">This is currently a dashboard preview, not an active admin control panel. Do not give yourself admin access through a normal signup form.</div>
+  </div>
+</section>
+
+<section class="section" id="payments">
+  <h2>Payments & Film Access</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Secure film purchases</h3>
+      <p class="muted">Payment gateway integration will allow viewers to pay for films.</p>
+      <span class="pill">Coming during payment integration</span>
+    </div>
+    <div class="card">
+      <h3>Filmmaker earnings</h3>
+      <p class="muted">Earnings, platform commission and payouts will be recorded after payment and seller verification are configured.</p>
+      <span class="pill">Coming during payout integration</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact SUNNYFLIX</h2>
+  <div class="panel">
+    <p class="muted">For film submissions, partnership enquiries or support, contact the SUNNYFLIX team.</p>
+    <p>Email: <strong>hello@sunnyflix.example</strong></p>
+    <p class="muted">Replace this example email with your real support email before launch.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">SUNNYFLIX</div>
+  <p>Independent stories. Independent creators.</p>
+  <p>
+    <a href="#home">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#contact">Contact</a>
+  </p>
+  <p>© 2026 SUNNYFLIX. All rights reserved.</p>
+  <p>Terms, Privacy Policy and Copyright Policy must be published before launch.</p>
+</footer>
 
 <script>
-const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
-const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-// CREATE ACCOUNT
-document.getElementById("signupBtn").addEventListener("click", async () => {
-  const fullName = document.getElementById("fullName").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const role = document.getElementById("userRole").value;
-  const message = document.getElementById("authMessage");
-
-  if (!fullName || !email || !password) {
-    message.textContent = "Please fill in all fields.";
-    return;
-  }
-
-  if (password.length < 6) {
-    message.textContent = "Password must be at least 6 characters.";
-    return;
-  }
-
-  message.textContent = "Creating your account...";
-
-  const { error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: fullName,
-        role: role
-      }
-    }
-  });
-
-  message.textContent = error
-    ? error.message
-    : "Account created! Please check your email to confirm your account.";
-});
-
-// LOG IN
-document.getElementById("loginBtn").addEventListener("click", async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("authMessage");
-
-  if (!email || !password) {
-    message.textContent = "Enter your email and password.";
-    return;
-  }
-
-  message.textContent = "Logging in...";
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  message.textContent = error
-    ? error.message
-    : "Welcome to SUNNYFLIX! You are logged in.";
-});
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></script>
+// 1. Add your own project's URL and publishable key here.
 const SUPABASE_URL = "https://kpngwwaawoajnibtvcuj.supabase.co";
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const SUPABASE_URL = "https://kpngwwaawoajnibtvcuj.supabase.co";
-const SUPABASE_KEY = "PASTE_YOUR_ANON_KEY_HERE";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-// CREATE ACCOUNT
-document.getElementById("signupBtn").addEventListener("click", async () => {
-  const fullName = document.getElementById("fullName").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const role = document.getElementById("userRole").value;
-  const message = document.getElementById("authMessage");
-
-  if (!fullName || !email || !password) {
-    message.textContent = "Please fill in all fields.";
-    return;
-  }
-
-  if (password.length < 6) {
-    message.textContent = "Password must have at least 6 characters.";
-    return;
-  }
-
-  message.textContent = "Creating account...";
-
-  const { error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: fullName,
-        role: role
-      }
-    }
-  });
-
-  message.textContent = error
-    ? error.message
-    : "Account created! Check your email for confirmation.";
-});
-
-// LOG IN
-document.getElementById("loginBtn").addEventListener("click", async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("authMessage");
-
-  if (!email || !password) {
-    message.textContent = "Enter your email and password.";
-    return;
-  }
-
-  message.textContent = "Logging in...";
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  message.textContent = error
-    ? error.message
-    : "Welcome to SUNNYFLIX! Login successful.";
-});
-</script>const SUPABASE_URL = "https://kpngwwaawoajnibtvcuj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_UjrmWlF3WTGo2UtVwaApJw_fJO9x5pP";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);>
 
-</body></html>
+// 2. Connect to Supabase.
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let currentProfile = null;
+let allMovies = [];
+
+function message(id, text) {
+  document.getElementById(id).textContent = text;
+}
+
+async function signup() {
+  const name = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const role = document.getElementById("userRole").value;
+
+  if (!name || !email || !password) {
+    message("authMessage", "Please fill in your name, email and password.");
+    return;
+  }
+  if (password.length < 6) {
+    message("authMessage", "Password must contain at least 6 characters.");
+    return;
+  }
+
+  message("authMessage", "Creating your account...");
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: { data: { full_name: name, role } }
+  });
+
+  if (error) {
+    message("authMessage", error.message);
+    return;
+  }
+
+  if (!data.session) {
+    message("authMessage", "Account created. Check your email to confirm your account, then log in.");
+  } else {
+    message("authMessage", "Account created successfully.");
+    await refreshAccount();
+  }
+}
+
+async function login() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    message("authMessage", "Enter your email and password.");
+    return;
+  }
+
+  message("authMessage", "Logging in...");
+  const { error } = await db.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    message("authMessage", error.message);
+    return;
+  }
+
+  message("authMessage", "Login successful.");
+  await refreshAccount();
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+  if (error) {
+    message("authMessage", error.message);
+    return;
+  }
+  currentUser = null;
+  currentProfile = null;
+  updateAccountUI();
+  message("authMessage", "You have logged out.");
+}
+
+async function refreshAccount() {
+  const { data } = await db.auth.getUser();
+  currentUser = data.user || null;
+  currentProfile = null;
+
+  if (currentUser) {
+    const { data: profile, error } = await db
+      .from("profiles")
+      .select("full_name, role")
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (!error) currentProfile = profile;
+  }
+
+  updateAccountUI();
+  await loadMyMovies();
+}
+
+function updateAccountUI() {
+  const loggedIn = !!currentUser;
+  document.getElementById("logoutBtn").hidden = !loggedIn;
+  document.getElementById("accountInfo").classList.toggle("hidden", !loggedIn);
+
+  if (loggedIn) {
+    const name = currentProfile?.full_name || currentUser.email;
+    const role = currentProfile?.role || "viewer";
+    document.getElementById("profileDetails").textContent =
+      "Name: " + name + " | Account type: " + role + " | Email: " + currentUser.email;
+  }
+}
+
+async function submitMovie() {
+  if (!currentUser) {
+    message("submitMessage", "Please log in before submitting a film.");
+    return;
+  }
+
+  if (currentProfile?.role !== "filmmaker") {
+    message("submitMessage", "Please use a filmmaker account to submit a film.");
+    return;
+  }
+
+  const title = document.getElementById("movieTitle").value.trim();
+  const description = document.getElementById("movieDescription").value.trim();
+  const language = document.getElementById("movieLanguage").value.trim();
+  const genre = document.getElementById("movieGenre").value;
+  const price = Number(document.getElementById("moviePrice").value);
+  const accessType = document.getElementById("accessType").value;
+  const file = document.getElementById("movieFile").files[0];
+
+  if (!title || !file || !language) {
+    message("submitMessage", "Please enter the title, language and select a video file.");
+    return;
+  }
+  if (!Number.isFinite(price) || price < 0) {
+    message("submitMessage", "Enter a valid movie price.");
+    return;
+  }
+
+  const button = document.getElementById("submitMovieBtn");
+  button.disabled = true;
+  message("submitMessage", "Uploading your film. Please wait...");
+
+  try {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filePath = currentUser.id + "/" + Date.now() + "_" + safeName;
+
+    const { error: uploadError } = await db.storage
+      .from("movies")
+      .upload(filePath, file, { upsert: false });
+
+    if (uploadError) throw uploadError;
+
+    const { error: insertError } = await db.from("movies").insert({
+      filmmaker_id: currentUser.id,
+      title,
+      description: description + "\nLanguage: " + language + "\nGenre: " + genre,
+      movie_file_path: filePath,
+      price,
+      access_type: accessType,
+      status: "pending"
+    });
+
+    if (insertError) {
+      await db.storage.from("movies").remove([filePath]);
+      throw insertError;
+    }
+
+    message("submitMessage", "Your film has been submitted for review. It is not public yet.");
+    document.getElementById("movieTitle").value = "";
+    document.getElementById("movieDescription").value = "";
+    document.getElementById("movieLanguage").value = "";
+    document.getElementById("moviePrice").value = "";
+    document.getElementById("movieFile").value = "";
+    await loadMyMovies();
+  } catch (error) {
+    message("submitMessage", "Submission failed: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function loadMovies() {
+  const grid = document.getElementById("movieGrid");
+  grid.innerHTML = '<p class="muted">Loading films...</p>';
+
+  const { data, error } = await db
+    .from("movies")
+    .select("id,title,description,price,access_type,created_at")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    grid.innerHTML = '<p class="muted">Could not load films. Check your Supabase connection and database policies.</p>';
+    return;
+  }
+
+  allMovies = data || [];
+  renderMovies();
+}
+
+function renderMovies() {
+  const grid = document.getElementById("movieGrid");
+  const search = document.getElementById("searchMovies").value.toLowerCase();
+
+  const filtered = allMovies.filter(movie =>
+    movie.title.toLowerCase().includes(search)
+  );
+
+  if (!filtered.length) {
+    grid.innerHTML = '<p class="muted">No approved films found yet.</p>';
+    return;
+  }
+
+  grid.innerHTML = "";
+  filtered.forEach(movie => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = movie.title;
+
+    const description = document.createElement("p");
+    description.className = "muted";
+    description.textContent = movie.description || "Independent film";
+
+    const price = document.createElement("p");
+    price.className = "price";
+    price.textContent = "₹" + Number(movie.price).toFixed(2);
+
+    const access = document.createElement("span");
+    access.className = "pill";
+    access.textContent = movie.access_type === "48_hours" ? "48-hour access" : "Permanent access";
+
+    const note = document.createElement("p");
+    note.className = "status";
+    note.textContent = "Viewing and payment will be enabled after secure checkout is connected.";
+
+    card.append(heading, description, price, access, note);
+    grid.appendChild(card);
+  });
+}
+
+async function loadMyMovies() {
+  const area = document.getElementById("myMovies");
+  if (!currentUser) {
+    area.textContent = "Log in to view your submissions.";
+    return;
+  }
+
+  const { data, error } = await db
+    .from("movies")
+    .select("title,status,price,created_at")
+    .eq("filmmaker_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    area.textContent = "Could not load your submissions: " + error.message;
+    return;
+  }
+
+  if (!data.length) {
+    area.textContent = "You have not submitted any films yet.";
+    return;
+  }
+
+  area.innerHTML = "";
+  data.forEach(movie => {
+    const item = document.createElement("p");
+    item.textContent = movie.title + " — " + movie.status + " — ₹" + movie.price;
+    area.appendChild(item);
+  });
+}
+
+db.auth.onAuthStateChange(() => {
+  setTimeout(() => refreshAccount(), 0);
+});
+
+(async function start() {
+  await refreshAccount();
+  await loadMovies();
+})();
+</script>
+</body>
+</html>
